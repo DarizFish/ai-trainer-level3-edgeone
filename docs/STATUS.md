@@ -93,7 +93,9 @@ npm.cmd run dev -- --webpack -p 3200 -H 127.0.0.1
 
 **自愿赞赏当前整条关闭**：收款码还是占位图，留着入口只会把用户领到一个不能付款的页面。开关是 `lib/features.ts` 的 `voluntarySupportEnabled = false`，沿用 `practicalMockEnabled` 那套写法——首页提示带、顶部菜单、页脚、sitemap 四个出口都不出现，直达 `/support` 由 `proxy.ts` 302 回首页。页面与文案整体保留，真实收款码到位并用真机验过金额与收款主体后翻成 `true` 即恢复，不需要重新实现。契约测试守的是「四个出口一个都不漏」而不是「代码已删除」——漏一个的后果就是用户点进去付不了款。
 
-**待配置**：真实收款码（决定赞赏何时开启）；备用域名尚未提供，`/access` 明确显示“尚未对外启用”且不暴露服务器 IP。需求边界和开启条件见 `SITE-OPERATIONS-PRODUCT-REQUIREMENTS.md`。
+**备用网址**：`/access` 读取 `lib/site.ts` 中的备用域名。已验证备用站的首页、理论题库和实操题库可通过 HTTPS 访问。题库版本和可用功能以备用站为准。需求边界见 `SITE-OPERATIONS-PRODUCT-REQUIREMENTS.md`。
+
+**待配置**：真实收款码（决定赞赏何时开启）。
 
 **已验证（2026-08-14）**：
 

@@ -134,10 +134,11 @@ test("registration guide reads as an applicant checklist instead of a product no
   await expect(page.getByText(/小红书|行动路线图|先看清边界|经验帖/)).toHaveCount(0);
 });
 
-test("the backup address page states its inactive boundary", async ({ page }) => {
+test("the backup address page links to the configured HTTPS site", async ({ page }) => {
   await page.goto("/access", { waitUntil: "domcontentloaded" });
-  await expect(page.getByText("尚未对外启用", { exact: true })).toBeVisible();
-  await expect(page.getByText(/未提供备用域名之前不会展示服务器 IP/)).toBeVisible();
+  await expect(page.getByText("https://back.aitrainer3.xyz/", { exact: true })).toBeVisible();
+  await expect(page.getByRole("link", { name: "打开备用网址" })).toHaveAttribute("href", "https://back.aitrainer3.xyz/");
+  await expect(page.getByText(/题库版本和可用功能以备用站页面为准/)).toBeVisible();
 });
 
 test("Word answer sheet stays within a 390px practical lab viewport", async ({ page }) => {
