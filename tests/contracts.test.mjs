@@ -89,9 +89,9 @@ test("site operations features remain discoverable, honest, and non-blocking", a
   assert.match(noticeComponent, /localStorage/);
   assert.match(noticeComponent, /aria-label="关闭这条公告"/);
 
-  assert.match(site, /BACKUP_SITE_ORIGIN: string \| null = null/);
+  assert.match(site, /BACKUP_SITE_ORIGIN: string \| null = "https:\/\/back\.aitrainer3\.xyz\/"/);
   assert.match(access, /尚未对外启用/);
-  assert.match(access, /不会展示服务器 IP/);
+  assert.match(access, /href=\{BACKUP_SITE_ORIGIN\}/);
   assert.match(access, /不同域名不会共享登录 Cookie/);
 
   assert.match(homepage, /自动准备环境/);

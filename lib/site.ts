@@ -6,10 +6,9 @@ export const ICP_RECORD = "沪ICP备2026039336号-1";
 export const ICP_QUERY_URL = "https://beian.miit.gov.cn/";
 
 /**
- * 备用网址只有完成备案、HTTPS 与完整业务验收后才能填写。
- * 未启用时保持 null，页面会诚实展示“尚未对外启用”，绝不回退到裸 IP。
+ * 公开的 HTTPS 备用网址。设为 null 时，访问页展示“尚未对外启用”。
  */
-export const BACKUP_SITE_ORIGIN: string | null = null;
+export const BACKUP_SITE_ORIGIN: string | null = "https://back.aitrainer3.xyz/";
 
 /**
  * 对外联系邮箱。隐私政策里承诺了「发邮件可以导出或删除账号」，服务条款里承诺了
